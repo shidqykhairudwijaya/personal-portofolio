@@ -3,7 +3,7 @@
 import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileDown, Menu, X } from "lucide-react";
+import { FileDown, MoreVertical, X } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
 import { smoothScrollToId, smoothScrollToY } from "@/lib/smoothScroll";
 
@@ -99,16 +99,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile navigation controls */}
-        <div className="flex items-center gap-2.5 md:hidden">
-          <a
-            href={profile.cvUrl}
-            download={profile.cvFileName}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/90 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-900 transition-all hover:border-zinc-300"
-          >
-            <FileDown className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
-            <span>CV</span>
-          </a>
-
+        <div className="flex items-center md:hidden">
           <button
             type="button"
             aria-expanded={mobileOpen}
@@ -120,7 +111,7 @@ export function Navbar() {
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <MoreVertical className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -155,6 +146,18 @@ export function Navbar() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-2 border-t border-zinc-200/70 pt-2">
+            <a
+              href={profile.cvUrl}
+              download={profile.cvFileName}
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100"
+            >
+              <FileDown className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+              <span>Unduh CV / Resume</span>
+            </a>
+          </div>
         </div>
       )}
     </header>
